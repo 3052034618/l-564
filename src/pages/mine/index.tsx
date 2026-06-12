@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, ScrollView, Image, PullDownRefresh } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import { View, Text, ScrollView, Image } from '@tarojs/components';
+import Taro, { usePullDownRefresh } from '@tarojs/taro';
 import { useUserStore } from '@/store/useUserStore';
 import { useBookingStore } from '@/store/useBookingStore';
 import { BarChart } from '@/components/Chart';
@@ -15,6 +15,17 @@ const MinePage: React.FC = () => {
   const { currentUser, membership, lockerBookings, fetchStudyRecords, fetchLockers, fetchMembership, unlockLocker } = useUserStore();
   const { bookings } = useBookingStore();
   const [refreshing, setRefreshing] = useState(false);
+
+  usePullDownRefresh(async () => {
+    try {
+      await Promise.all([fetchStudyRecords(), fetchLockers(), fetchMembership()]);
+      console.log('[MinePage] Pull down refresh completed');
+    } catch (error) {
+      console.error('[MinePage] Refresh failed:', error);
+    } finally {
+      Taro.stopPullDownRefresh();
+    }
+  });
 
   const handleRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -92,17 +103,12 @@ const MinePage: React.FC = () => {
   })) || [];
 
   return (
-    <PullDownRefresh
-      onRefresh={handleRefresh}
-      refreshing={refreshing}
-      threshold={50}
+    <ScrollView
+      className={styles.container}
+      scrollY
+      enhanced
+      showScrollbar={false}
     >
-      <ScrollView
-        className={styles.container}
-        scrollY
-        enhanced
-        showScrollbar={false}
-      >
         <View className={styles.header}>
           <View className={styles.userInfo}>
             <Image
@@ -330,7 +336,7 @@ const MinePage: React.FC = () => {
           </View>
         </View>
       </ScrollView>
-    </PullDownRefresh>
+    </PullToRefresh>
   );
 };
 

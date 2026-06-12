@@ -36,15 +36,36 @@ for (let day = 1; day <= 7; day++) {
   }
 }
 
-export const mockRevenueData: RevenueData[] = [
-  { date: '06-06', amount: 2850, seatRevenue: 2100, lockerRevenue: 350, membershipRevenue: 400 },
-  { date: '06-07', amount: 3120, seatRevenue: 2280, lockerRevenue: 420, membershipRevenue: 420 },
-  { date: '06-08', amount: 3580, seatRevenue: 2650, lockerRevenue: 480, membershipRevenue: 450 },
-  { date: '06-09', amount: 3210, seatRevenue: 2340, lockerRevenue: 390, membershipRevenue: 480 },
-  { date: '06-10', amount: 3890, seatRevenue: 2890, lockerRevenue: 520, membershipRevenue: 480 },
-  { date: '06-11', amount: 4120, seatRevenue: 3080, lockerRevenue: 560, membershipRevenue: 480 },
-  { date: '06-12', amount: 3568.5, seatRevenue: 2680, lockerRevenue: 438.5, membershipRevenue: 450 }
-];
+const generate30DaysRevenue = () => {
+  const data: RevenueData[] = [];
+  const startDate = new Date('2026-05-14');
+  
+  for (let i = 0; i < 30; i++) {
+    const date = new Date(startDate);
+    date.setDate(startDate.getDate() + i);
+    const dateStr = `${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    
+    const dayOfWeek = date.getDay();
+    const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+    
+    const baseAmount = isWeekend ? 3800 + Math.random() * 800 : 2800 + Math.random() * 600;
+    const seatRevenue = baseAmount * 0.72 + Math.random() * 200;
+    const lockerRevenue = baseAmount * 0.13 + Math.random() * 100;
+    const membershipRevenue = baseAmount * 0.15 + Math.random() * 50;
+    
+    data.push({
+      date: dateStr,
+      amount: Math.round((seatRevenue + lockerRevenue + membershipRevenue) * 100) / 100,
+      seatRevenue: Math.round(seatRevenue * 100) / 100,
+      lockerRevenue: Math.round(lockerRevenue * 100) / 100,
+      membershipRevenue: Math.round(membershipRevenue * 100) / 100
+    });
+  }
+  
+  return data;
+};
+
+export const mockRevenueData: RevenueData[] = generate30DaysRevenue();
 
 export const mockPricingSuggestions: PricingSuggestion[] = [
   {

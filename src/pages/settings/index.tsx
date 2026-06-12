@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, ScrollView } from '@tarojs/components';
+import { ScrollView } from '@tarojs/components';
 import EmptyState from '@/components/EmptyState';
 import styles from './index.module.scss';
 

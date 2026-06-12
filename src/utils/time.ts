@@ -59,12 +59,12 @@ export const getWeekday = (date: string | Date): string => {
 };
 
 export const getNextDays = (count = 7): { date: string; weekday: string; display: string }[] => {
-  const days = [];
+  const days: { date: string; weekday: string; display: string }[] = [];
   for (let i = 0; i < count; i++) {
     const date = dayjs().add(i, 'day');
     days.push({
       date: date.format('YYYY-MM-DD'),
-      weekday: getWeekday(date),
+      weekday: getWeekday(date.toDate()),
       display: i === 0 ? '今天' : i === 1 ? '明天' : `${date.month() + 1}/${date.date()}`
     });
   }

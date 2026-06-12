@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, ScrollView, Button, PullDownRefresh } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import { View, Text, ScrollView, Button } from '@tarojs/components';
+import Taro, { usePullDownRefresh } from '@tarojs/taro';
 import classnames from 'classnames';
 import { useSeatStore } from '@/store/useSeatStore';
 import { useUserStore } from '@/store/useUserStore';
 import HeatMap from '@/components/HeatMap';
 import { formatPrice } from '@/utils/price';
-import { getNextDays } from '@/utils/time';
 import styles from './index.module.scss';
 
 const HomePage: React.FC = () => {
@@ -36,6 +35,17 @@ const HomePage: React.FC = () => {
     
     console.log('[HomePage] Page loaded, current user:', currentUser?.nickname);
   }, [currentUser]);
+
+  usePullDownRefresh(async () => {
+    try {
+      await fetchSeats();
+      console.log('[HomePage] Pull down refresh completed');
+    } catch (error) {
+      console.error('[HomePage] Refresh failed:', error);
+    } finally {
+      Taro.stopPullDownRefresh();
+    }
+  });
 
   const handleRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -80,21 +90,15 @@ const HomePage: React.FC = () => {
   }, {} as Record<string, string>);
 
   const todayStudy = currentUser?.studyReport.weeklyData[6]?.hours || 0;
-  const totalSeats = zones.reduce((sum, z) => sum + z.seatCount, 0);
   const availableSeats = useSeatStore.getState().seats.filter(s => s.status === 'available').length;
 
   return (
-    <PullDownRefresh
-      onRefresh={handleRefresh}
-      refreshing={refreshing}
-      threshold={50}
+    <ScrollView
+      className={styles.container}
+      scrollY
+      enhanced
+      showScrollbar={false}
     >
-      <ScrollView
-        className={styles.container}
-        scrollY
-        enhanced
-        showScrollbar={false}
-      >
         <View className={styles.header}>
           <Text className={styles.greeting}>{greeting}，{currentUser?.nickname || '同学'}</Text>
           <Text className={styles.subGreeting}>今天也要加油学习哦 💪</Text>
@@ -212,7 +216,6 @@ const HomePage: React.FC = () => {
           ))}
         </View>
       </ScrollView>
-    </PullDownRefresh>
   );
 };
 

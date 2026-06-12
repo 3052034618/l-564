@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useMemo } from 'react';
-import { View, Text, ScrollView, PullDownRefresh } from '@tarojs/components';
+import { View, Text, ScrollView } from '@tarojs/components';
+import { usePullDownRefresh } from '@tarojs/taro';
 import Taro from '@tarojs/taro';
 import classnames from 'classnames';
 import { useAdminStore } from '@/store/useAdminStore';
@@ -15,23 +16,34 @@ const AdminPage: React.FC = () => {
     zoneUsage,
     pricingSuggestions,
     selectedDayOfWeek,
-    loading,
+    revenueRange,
     setDayOfWeek,
+    setRevenueRange,
     getHeatMapByDay,
-    getRevenueByDateRange,
+    getRevenueByDays,
     applyPricingSuggestion,
     fetchDashboardData
   } = useAdminStore();
   
   const { currentUser } = useUserStore();
   const [refreshing, setRefreshing] = useState(false);
-  const [activeTab, setActiveTab] = useState<'week' | 'month'>('week');
+
+  usePullDownRefresh(async () => {
+    try {
+      await fetchDashboardData();
+      console.log('[AdminPage] Pull down refresh completed');
+    } catch (error) {
+      console.error('[AdminPage] Refresh failed:', error);
+    } finally {
+      Taro.stopPullDownRefresh();
+    }
+  });
 
   const handleRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
       await fetchDashboardData();
-      console.log('[AdminPage] Pull down refresh completed');
+      console.log('[AdminPage] Refresh completed');
     } catch (error) {
       console.error('[AdminPage] Refresh failed:', error);
     } finally {
@@ -64,32 +76,30 @@ const AdminPage: React.FC = () => {
     const dayData = getHeatMapByDay(selectedDayOfWeek);
     return dayData.map(d => ({
       zoneId: `hour-${d.hour}`,
-      zoneName: `${String(d.hour).padStart(2, '0')}:00`,
-      timeSlots: [{
-        startTime: `${String(d.hour).padStart(2, '0')}:00`,
-        endTime: `${String(d.hour + 1).padStart(2, '0')}:00`,
-        usageRate: d.usageRate
-      }]
+      hour: d.hour,
+      occupancyRate: d.usageRate
     }));
   }, [selectedDayOfWeek, getHeatMapByDay]);
 
   const zoneNameMap = useMemo(() => {
     return heatMapData.reduce((acc, d) => {
-      acc[d.zoneId] = d.zoneName;
+      acc[d.zoneId] = `${String(d.hour).padStart(2, '0')}:00`;
       return acc;
     }, {} as Record<string, string>);
   }, [heatMapData]);
 
   const revenueData = useMemo(() => {
-    const data = getRevenueByDateRange('06-06', '06-12');
+    const days = revenueRange === 'week' ? 7 : 30;
+    const data = getRevenueByDays(days);
     return data.map(d => ({
       label: d.date,
       value: d.amount
     }));
-  }, [getRevenueByDateRange]);
+  }, [revenueRange, getRevenueByDays]);
 
   const revenueBreakdown = useMemo(() => {
-    const data = getRevenueByDateRange('06-06', '06-12');
+    const days = revenueRange === 'week' ? 7 : 30;
+    const data = getRevenueByDays(days);
     const totalSeat = data.reduce((sum, d) => sum + d.seatRevenue, 0);
     const totalLocker = data.reduce((sum, d) => sum + d.lockerRevenue, 0);
     const totalMembership = data.reduce((sum, d) => sum + d.membershipRevenue, 0);
@@ -98,7 +108,7 @@ const AdminPage: React.FC = () => {
       { name: '储物柜收入', value: totalLocker, color: '#1890FF' },
       { name: '会员收入', value: totalMembership, color: '#FAAD14' }
     ];
-  }, [getRevenueByDateRange]);
+  }, [revenueRange, getRevenueByDays]);
 
   const getTrendIcon = (trend: 'up' | 'down' | 'stable') => {
     switch (trend) {
@@ -125,17 +135,12 @@ const AdminPage: React.FC = () => {
   }
 
   return (
-    <PullDownRefresh
-      onRefresh={handleRefresh}
-      refreshing={refreshing}
-      threshold={50}
+    <ScrollView
+      className={styles.container}
+      scrollY
+      enhanced
+      showScrollbar={false}
     >
-      <ScrollView
-        className={styles.container}
-        scrollY
-        enhanced
-        showScrollbar={false}
-      >
         <View className={styles.header}>
           <Text className={styles.headerTitle}>管理看板</Text>
           <Text className={styles.headerSubtitle}>实时监控运营数据</Text>
@@ -250,14 +255,14 @@ const AdminPage: React.FC = () => {
             <Text className={styles.sectionTitle}>收入趋势</Text>
             <View className={styles.filterTabs}>
               <View
-                className={classnames(styles.filterTab, { [styles.active]: activeTab === 'week' })}
-                onClick={() => setActiveTab('week')}
+                className={classnames(styles.filterTab, { [styles.active]: revenueRange === 'week' })}
+                onClick={() => setRevenueRange('week')}
               >
                 近7天
               </View>
               <View
-                className={classnames(styles.filterTab, { [styles.active]: activeTab === 'month' })}
-                onClick={() => setActiveTab('month')}
+                className={classnames(styles.filterTab, { [styles.active]: revenueRange === 'month' })}
+                onClick={() => setRevenueRange('month')}
               >
                 近30天
               </View>
@@ -351,7 +356,6 @@ const AdminPage: React.FC = () => {
           </View>
         </View>
       </ScrollView>
-    </PullDownRefresh>
   );
 };
 

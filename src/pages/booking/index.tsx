@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { View, Text, ScrollView, Button, PullDownRefresh } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import { View, Text, ScrollView, Button } from '@tarojs/components';
+import Taro, { usePullDownRefresh } from '@tarojs/taro';
 import classnames from 'classnames';
 import { useBookingStore } from '@/store/useBookingStore';
 import { useUserStore } from '@/store/useUserStore';
 import BookingCard from '@/components/BookingCard';
 import EmptyState from '@/components/EmptyState';
-import type { Booking, BookingStatus } from '@/types/booking';
+import type { BookingStatus } from '@/types/booking';
 import styles from './index.module.scss';
 
 type TabType = 'active' | 'pending' | 'history';
@@ -20,13 +20,13 @@ const tabConfig: { key: TabType; label: string; statuses: BookingStatus[] }[] = 
 const BookingPage: React.FC = () => {
   const {
     bookings,
-    loading,
     fetchBookings,
     checkIn,
     checkOut,
     cancelBooking,
     renewBooking,
-    processPayment
+    processPayment,
+    checkAndExpireBookings
   } = useBookingStore();
   
   const { currentUser } = useUserStore();
@@ -40,9 +40,16 @@ const BookingPage: React.FC = () => {
   useEffect(() => {
     if (currentUser) {
       fetchBookings(currentUser.id);
+      checkAndExpireBookings();
     }
     console.log('[BookingPage] Page loaded');
-  }, [currentUser, fetchBookings]);
+    
+    const expireInterval = setInterval(() => {
+      checkAndExpireBookings();
+    }, 60000);
+    
+    return () => clearInterval(expireInterval);
+  }, [currentUser, fetchBookings, checkAndExpireBookings]);
 
   const checkedInBooking = useMemo(() => {
     return bookings.find(b => b.status === 'checked_in');
@@ -74,11 +81,26 @@ const BookingPage: React.FC = () => {
     return () => clearInterval(interval);
   }, [checkedInBooking]);
 
+  usePullDownRefresh(async () => {
+    try {
+      if (currentUser) {
+        await fetchBookings(currentUser.id);
+        checkAndExpireBookings();
+      }
+      console.log('[BookingPage] Pull down refresh completed');
+    } catch (error) {
+      console.error('[BookingPage] Refresh failed:', error);
+    } finally {
+      Taro.stopPullDownRefresh();
+    }
+  });
+
   const handleRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
       if (currentUser) {
         await fetchBookings(currentUser.id);
+        checkAndExpireBookings();
       }
       console.log('[BookingPage] Refresh completed');
     } catch (error) {
@@ -86,7 +108,7 @@ const BookingPage: React.FC = () => {
     } finally {
       setRefreshing(false);
     }
-  }, [currentUser, fetchBookings]);
+  }, [currentUser, fetchBookings, checkAndExpireBookings]);
 
   const filteredBookings = useMemo(() => {
     const tab = tabConfig.find(t => t.key === activeTab);
@@ -200,17 +222,12 @@ const BookingPage: React.FC = () => {
   };
 
   return (
-    <PullDownRefresh
-      onRefresh={handleRefresh}
-      refreshing={refreshing}
-      threshold={50}
+    <ScrollView
+      className={styles.container}
+      scrollY
+      enhanced
+      showScrollbar={false}
     >
-      <ScrollView
-        className={styles.container}
-        scrollY
-        enhanced
-        showScrollbar={false}
-      >
         <Button className={styles.scanBtn} onClick={handleScan}>
           <Text className={styles.scanIcon}>📷</Text>
           <Text>扫码签到</Text>
@@ -323,7 +340,7 @@ const BookingPage: React.FC = () => {
           </View>
         </View>
       )}
-    </PullDownRefresh>
+    </ScrollView>
   );
 };
 

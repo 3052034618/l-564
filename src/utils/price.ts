@@ -45,3 +45,12 @@ export const getLockerPrice = (size: 'small' | 'medium' | 'large', hours: number
   const rate = size === 'large' ? 3 : size === 'medium' ? 2 : 1;
   return rate * hours;
 };
+
+export const calculateOverdueFee = (
+  originalPrice: number,
+  overdueHours: number
+): number => {
+  const baseFee = originalPrice * 0.3;
+  const hourlyFee = originalPrice * 0.15 * overdueHours;
+  return Math.round((baseFee + hourlyFee) * 100) / 100;
+};

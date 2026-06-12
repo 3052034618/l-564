@@ -42,6 +42,11 @@
   .text { color: $color-seat-maintenance; }
 }
 
+.pending {
+  background-color: rgba($color-warning, 0.1);
+  .text { color: $color-warning; }
+}
+
 .confirmed {
   background-color: rgba($color-info, 0.1);
   .text { color: $color-info; }

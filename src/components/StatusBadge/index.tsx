@@ -4,7 +4,7 @@ import classnames from 'classnames';
 import styles from './index.module.scss';
 
 interface StatusBadgeProps {
-  status: 'available' | 'occupied' | 'booked' | 'maintenance' | 'confirmed' | 'paid' | 'checked_in' | 'completed' | 'cancelled' | 'expired' | 'active' | 'overdue';
+  status: 'available' | 'occupied' | 'booked' | 'maintenance' | 'confirmed' | 'paid' | 'checked_in' | 'completed' | 'cancelled' | 'expired' | 'active' | 'overdue' | 'pending';
   text: string;
   size?: 'small' | 'medium';
 }

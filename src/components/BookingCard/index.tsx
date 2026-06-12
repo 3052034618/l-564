@@ -99,18 +99,27 @@ const BookingCard: React.FC<BookingCardProps> = ({
       </View>
 
       <View className={styles.footer}>
-        <View className={styles.priceRow}>
-          <Text className={styles.priceLabel}>费用</Text>
-          <Text className={styles.price}>{formatPrice(booking.totalPrice)}</Text>
-          {booking.paidAmount > 0 && (
-            <Text className={styles.paid}>已付 {formatPrice(booking.paidAmount)}</Text>
+        <View className={styles.footerMain}>
+          <View className={styles.priceRow}>
+            <Text className={styles.priceLabel}>费用</Text>
+            <Text className={styles.price}>{formatPrice(booking.totalPrice)}</Text>
+            {booking.paidAmount > 0 && (
+              <Text className={styles.paid}>已付 {formatPrice(booking.paidAmount)}</Text>
+            )}
+          </View>
+
+          {(booking.status === 'paid' || booking.status === 'checked_in') && (
+            <Button className={styles.qrBtn} onClick={handleShowQR}>
+              签到码
+            </Button>
           )}
         </View>
-
-        {(booking.status === 'paid' || booking.status === 'checked_in') && (
-          <Button className={styles.qrBtn} onClick={handleShowQR}>
-            签到码
-          </Button>
+        {booking.status === 'expired' && booking.paidAmount > 0 && booking.paidAmount < booking.totalPrice && (
+          <View className={styles.expiredInfo}>
+            <Text className={styles.expiredText}>
+              超时未签到，扣除违约金 {formatPrice(booking.paidAmount)}，已退还 {formatPrice(booking.totalPrice - booking.paidAmount)}
+            </Text>
+          </View>
         )}
       </View>
 

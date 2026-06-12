@@ -1,9 +1,10 @@
 import { create } from 'zustand';
 import type { Booking, BookingStatus, CreateBookingRequest, PaymentInfo } from '@/types/booking';
 import { mockBookings, mockPayments } from '@/data/bookings';
-import { addHours } from '@/utils/time';
-import { calculatePrice } from '@/utils/price';
+import { addHours, calculateDuration } from '@/utils/time';
+import { calculatePrice, calculateOverdueFee } from '@/utils/price';
 import { useSeatStore } from './useSeatStore';
+import { useUserStore } from './useUserStore';
 
 interface BookingState {
   bookings: Booking[];
@@ -18,9 +19,11 @@ interface BookingState {
   cancelBooking: (bookingId: string) => Promise<boolean>;
   checkIn: (bookingId: string) => Promise<boolean>;
   checkOut: (bookingId: string) => Promise<boolean>;
+  expireBooking: (bookingId: string) => Promise<boolean>;
   renewBooking: (bookingId: string, hours: number) => Promise<boolean>;
   processPayment: (bookingId: string, method: 'wechat' | 'alipay' | 'balance') => Promise<boolean>;
   fetchBookings: (userId: string) => Promise<void>;
+  checkAndExpireBookings: () => void;
 }
 
 export const useBookingStore = create<BookingState>((set, get) => ({
@@ -125,15 +128,21 @@ export const useBookingStore = create<BookingState>((set, get) => ({
       const now = new Date();
       const checkInTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
+      const booking = get().getBookingById(bookingId);
+      if (!booking) return false;
+
+      const originalDuration = booking.duration;
+      const newEndTime = addHours(checkInTime, originalDuration);
+
       set(state => ({
         bookings: state.bookings.map(b =>
           b.id === bookingId
-            ? { ...b, status: 'checked_in' as const, checkInTime }
+            ? { ...b, status: 'checked_in' as const, checkInTime, startTime: checkInTime, endTime: newEndTime }
             : b
         )
       }));
 
-      console.log('[BookingStore] Checked in:', bookingId, checkInTime);
+      console.log('[BookingStore] Checked in:', bookingId, checkInTime, 'End time updated to:', newEndTime);
       return true;
     } catch (error) {
       console.error('[BookingStore] Failed to check in:', error);
@@ -149,10 +158,22 @@ export const useBookingStore = create<BookingState>((set, get) => ({
       const booking = get().getBookingById(bookingId);
       if (!booking) return false;
 
+      const actualStartTime = booking.checkInTime || booking.startTime;
+      const actualDuration = calculateDuration(actualStartTime, checkOutTime);
+      const overdueHours = Math.max(0, actualDuration - booking.duration);
+      const overdueFee = calculateOverdueFee(booking.totalPrice, overdueHours);
+      const focusScore = Math.floor(Math.random() * 31) + 70;
+
       set(state => ({
         bookings: state.bookings.map(b =>
           b.id === bookingId
-            ? { ...b, status: 'completed' as const, checkOutTime }
+            ? { 
+                ...b, 
+                status: 'completed' as const, 
+                checkOutTime,
+                totalPrice: b.totalPrice + overdueFee,
+                paidAmount: b.paidAmount + overdueFee
+              }
             : b
         )
       }));
@@ -160,12 +181,87 @@ export const useBookingStore = create<BookingState>((set, get) => ({
       const seatStore = useSeatStore.getState();
       seatStore.updateSeatStatus(booking.seatId, 'available');
 
-      console.log('[BookingStore] Checked out:', bookingId, checkOutTime);
+      const userStore = useUserStore.getState();
+      userStore.addStudyRecord({
+        date: booking.date,
+        startTime: actualStartTime,
+        endTime: checkOutTime,
+        duration: actualDuration,
+        focusScore,
+        seatId: booking.seatId
+      });
+
+      if (overdueFee > 0) {
+        userStore.updateBalance(-overdueFee);
+      }
+
+      console.log('[BookingStore] Checked out:', bookingId, checkOutTime, 'Duration:', actualDuration, 'h, Overdue fee:', overdueFee);
       return true;
     } catch (error) {
       console.error('[BookingStore] Failed to check out:', error);
       return false;
     }
+  },
+
+  expireBooking: async (bookingId: string) => {
+    try {
+      const booking = get().getBookingById(bookingId);
+      if (!booking || booking.status !== 'paid') {
+        console.error('[BookingStore] Cannot expire booking:', bookingId);
+        return false;
+      }
+
+      const deductionRate = 0.3;
+      const deductionAmount = Math.round(booking.totalPrice * deductionRate * 100) / 100;
+      const refundAmount = Math.round((booking.totalPrice - deductionAmount) * 100) / 100;
+
+      set(state => ({
+        bookings: state.bookings.map(b =>
+          b.id === bookingId
+            ? { ...b, status: 'expired' as const, paidAmount: deductionAmount }
+            : b
+        )
+      }));
+
+      const seatStore = useSeatStore.getState();
+      seatStore.updateSeatStatus(booking.seatId, 'available');
+
+      const userStore = useUserStore.getState();
+      userStore.updateBalance(refundAmount);
+
+      console.log('[BookingStore] Booking expired:', bookingId, 'Deducted:', deductionAmount, 'Refunded:', refundAmount);
+      return true;
+    } catch (error) {
+      console.error('[BookingStore] Failed to expire booking:', error);
+      return false;
+    }
+  },
+
+  checkAndExpireBookings: () => {
+    const now = new Date();
+    const currentDate = now.toISOString().split('T')[0];
+    const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+    const bookingsToExpire = get().bookings.filter(b => 
+      b.status === 'paid' && 
+      b.date <= currentDate && 
+      b.startTime < currentTime &&
+      !b.checkInTime
+    );
+
+    bookingsToExpire.forEach(booking => {
+      const gracePeriod = 15;
+      const [startH, startM] = booking.startTime.split(':').map(Number);
+      const [nowH, nowM] = currentTime.split(':').map(Number);
+      const startMinutes = startH * 60 + startM;
+      const nowMinutes = nowH * 60 + nowM;
+
+      if (nowMinutes - startMinutes > gracePeriod) {
+        get().expireBooking(booking.id);
+      }
+    });
+
+    console.log('[BookingStore] Checked and expired', bookingsToExpire.length, 'bookings');
   },
 
   renewBooking: async (bookingId: string, hours: number) => {

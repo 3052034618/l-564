@@ -22,6 +22,7 @@ interface UserState {
   bookLocker: (lockerId: string, duration: number) => Promise<LockerBooking | null>;
   unlockLocker: (bookingId: string) => Promise<boolean>;
   updateBalance: (amount: number) => void;
+  addStudyRecord: (record: Omit<StudyRecord, 'id' | 'userId'>) => void;
 }
 
 export const useUserStore = create<UserState>((set, get) => ({
@@ -146,5 +147,36 @@ export const useUserStore = create<UserState>((set, get) => ({
         : null
     }));
     console.log('[UserStore] Balance updated:', amount);
+  },
+
+  addStudyRecord: (record) => {
+    const userId = get().currentUser?.id;
+    if (!userId) return;
+
+    const newRecord: StudyRecord = {
+      ...record,
+      id: `study-${Date.now()}`,
+      userId
+    };
+
+    set(state => {
+      const newRecords = [newRecord, ...state.studyRecords];
+      const totalHours = newRecords.reduce((sum, r) => sum + r.duration, 0);
+      const totalCheckInCount = newRecords.length;
+      
+      const currentUser = state.currentUser;
+      if (!currentUser) return { studyRecords: newRecords };
+
+      return {
+        studyRecords: newRecords,
+        currentUser: {
+          ...currentUser,
+          totalStudyHours: totalHours,
+          totalCheckInCount: totalCheckInCount
+        }
+      };
+    });
+
+    console.log('[UserStore] Study record added:', newRecord.id);
   }
 }));

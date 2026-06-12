@@ -10,12 +10,15 @@ interface AdminState {
   pricingSuggestions: PricingSuggestion[];
   selectedDateRange: { start: string; end: string };
   selectedDayOfWeek: number;
+  revenueRange: 'week' | 'month';
   loading: boolean;
   
   setDateRange: (start: string, end: string) => void;
   setDayOfWeek: (day: number) => void;
+  setRevenueRange: (range: 'week' | 'month') => void;
   getHeatMapByDay: (dayOfWeek: number) => TimeSlotHeat[];
   getRevenueByDateRange: (start: string, end: string) => RevenueData[];
+  getRevenueByDays: (days: number) => RevenueData[];
   applyPricingSuggestion: (suggestionId: string) => Promise<boolean>;
   fetchDashboardData: () => Promise<void>;
 }
@@ -31,6 +34,7 @@ export const useAdminStore = create<AdminState>((set, get) => ({
     end: new Date().toISOString().split('T')[0]
   },
   selectedDayOfWeek: new Date().getDay() || 7,
+  revenueRange: 'week',
   loading: false,
 
   setDateRange: (start: string, end: string) => {
@@ -43,12 +47,22 @@ export const useAdminStore = create<AdminState>((set, get) => ({
     console.log('[AdminStore] Day of week set:', day);
   },
 
+  setRevenueRange: (range: 'week' | 'month') => {
+    set({ revenueRange: range });
+    console.log('[AdminStore] Revenue range set:', range);
+  },
+
   getHeatMapByDay: (dayOfWeek: number) => {
     return get().timeSlotHeat.filter(h => h.dayOfWeek === dayOfWeek);
   },
 
   getRevenueByDateRange: (start: string, end: string) => {
     return get().revenueData.filter(r => r.date >= start && r.date <= end);
+  },
+
+  getRevenueByDays: (days: number) => {
+    const allData = get().revenueData;
+    return allData.slice(-days);
   },
 
   applyPricingSuggestion: async (suggestionId: string) => {

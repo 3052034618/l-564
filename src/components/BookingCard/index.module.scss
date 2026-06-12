@@ -71,10 +71,15 @@
 
 .footer {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
   padding-top: $spacing-md;
   border-top: 1rpx solid $color-divider;
+}
+
+.footerMain {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .priceRow {
@@ -100,6 +105,20 @@
   background-color: rgba($color-success, 0.1);
   padding: 4rpx 8rpx;
   border-radius: $radius-xs;
+}
+
+.expiredInfo {
+  width: 100%;
+  margin-top: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  background-color: rgba($color-warning, 0.1);
+  border-radius: $radius-xs;
+}
+
+.expiredText {
+  font-size: $font-size-xs;
+  color: $color-warning;
+  line-height: 1.4;
 }
 
 .qrBtn {

@@ -1,4 +1,505 @@
 .container {
   min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  padding: $spacing-xl $page-padding $spacing-xxl;
+  border-radius: 0 0 48rpx 48rpx;
+
+  .headerTitle {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-light;
+    margin-bottom: $spacing-xs;
+  }
+
+  .headerSubtitle {
+    font-size: $font-size-sm;
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.tabs {
+  display: flex;
+  padding: 0 $page-padding;
+  margin-top: -30rpx;
+  gap: $spacing-sm;
+
+  .tabItem {
+    flex: 1;
+    padding: $spacing-md;
+    background-color: $color-bg-card;
+    border-radius: $radius-lg;
+    text-align: center;
+    box-shadow: $shadow-card;
+
+    &.active {
+      background-color: $color-primary;
+
+      .tabText {
+        color: $color-text-light;
+      }
+    }
+
+    .tabText {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      color: $color-text-secondary;
+    }
+  }
+}
+
+.section {
+  padding: 0 $page-padding;
+  margin-top: $spacing-xl;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+
+  .sectionTitle {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+}
+
+.filterRow {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+  overflow-x: auto;
+  padding-bottom: $spacing-sm;
+
+  .filterItem {
+    padding: $spacing-sm $spacing-lg;
+    border-radius: 32rpx;
+    background-color: $color-bg-card;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    white-space: nowrap;
+    box-shadow: $shadow-card;
+
+    &.active {
+      background-color: $color-primary;
+      color: $color-text-light;
+    }
+  }
+}
+
+.lockerGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: $spacing-sm;
+
+  .lockerItem {
+    aspect-ratio: 1;
+    border-radius: $radius-md;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 4rpx solid transparent;
+    position: relative;
+
+    &.available {
+      background-color: rgba(82, 196, 26, 0.1);
+      border-color: $color-primary-light;
+
+      .lockerNumber {
+        color: $color-primary;
+      }
+    }
+
+    &.occupied {
+      background-color: rgba(245, 63, 63, 0.1);
+      border-color: $color-seat-occupied;
+
+      .lockerNumber {
+        color: $color-seat-occupied;
+      }
+    }
+
+    &.reserved {
+      background-color: rgba(250, 173, 20, 0.1);
+      border-color: $color-vip-gold;
+
+      .lockerNumber {
+        color: $color-vip-gold;
+      }
+    }
+
+    &.maintenance {
+      background-color: rgba(134, 144, 156, 0.1);
+      border-color: $color-text-tertiary;
+
+      .lockerNumber {
+        color: $color-text-tertiary;
+      }
+    }
+
+    &.selected {
+      border-width: 6rpx;
+      transform: scale(1.05);
+    }
+
+    .lockerIcon {
+      font-size: $font-size-lg;
+      margin-bottom: 4rpx;
+    }
+
+    .lockerNumber {
+      font-size: $font-size-xs;
+      font-weight: $font-weight-semibold;
+    }
+
+    .sizeTag {
+      position: absolute;
+      top: 4rpx;
+      right: 4rpx;
+      width: 24rpx;
+      height: 24rpx;
+      border-radius: 50%;
+      font-size: 16rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $color-text-light;
+
+      &.small { background-color: $color-info; }
+      &.medium { background-color: $color-vip-gold; }
+      &.large { background-color: $color-seat-occupied; }
+    }
+  }
+}
+
+.legend {
+  display: flex;
+  justify-content: space-around;
+  margin-top: $spacing-lg;
+  padding: $spacing-md;
+  background-color: $color-bg-card;
+  border-radius: $radius-md;
+
+  .legendItem {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+
+    .legendDot {
+      width: 24rpx;
+      height: 24rpx;
+      border-radius: 4rpx;
+
+      &.available { background-color: $color-primary-light; }
+      &.occupied { background-color: $color-seat-occupied; }
+      &.reserved { background-color: $color-vip-gold; }
+      &.maintenance { background-color: $color-text-tertiary; }
+    }
+
+    .legendText {
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+    }
+  }
+}
+
+.selectedInfo {
+  @extend .card;
+  margin-top: $spacing-lg;
+
+  .infoRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-md 0;
+    border-bottom: 1rpx solid $color-border-light;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .infoLabel {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+    }
+
+    .infoValue {
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+  }
+}
+
+.durationSelector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  margin-top: $spacing-md;
+
+  .durationItem {
+    min-width: 100rpx;
+    padding: $spacing-md $spacing-sm;
+    background-color: $color-bg-card;
+    border-radius: $radius-md;
+    text-align: center;
+    box-shadow: $shadow-card;
+
+    &.active {
+      background-color: $color-primary;
+
+      .durationText {
+        color: $color-text-light;
+      }
+    }
+
+    .durationText {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      color: $color-text-primary;
+    }
+  }
+}
+
+.bookingCard {
+  @extend .card;
+  margin-bottom: $spacing-md;
+
+  .cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $spacing-md;
+
+    .lockerInfo {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+
+      .lockerIcon {
+        width: 80rpx;
+        height: 80rpx;
+        border-radius: $radius-md;
+        background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: $font-size-xxl;
+      }
+
+      .lockerDetail {
+        .lockerNumber {
+          font-size: $font-size-lg;
+          font-weight: $font-weight-bold;
+          color: $color-text-primary;
+        }
+
+        .lockerSize {
+          font-size: $font-size-sm;
+          color: $color-text-tertiary;
+          margin-top: 4rpx;
+        }
+      }
+    }
+  }
+
+  .bookingInfo {
+    .infoRow {
+      display: flex;
+      justify-content: space-between;
+      padding: $spacing-sm 0;
+
+      .infoLabel {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+      }
+
+      .infoValue {
+        font-size: $font-size-sm;
+        color: $color-text-primary;
+        font-weight: $font-weight-medium;
+
+        &.overdue {
+          color: $color-seat-occupied;
+        }
+
+        &.warning {
+          color: $color-warning;
+        }
+      }
+    }
+  }
+
+  .overdueWarning {
+    margin-top: $spacing-md;
+    padding: $spacing-md;
+    background-color: rgba(245, 63, 63, 0.1);
+    border-radius: $radius-md;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    .warningIcon {
+      font-size: $font-size-lg;
+    }
+
+    .warningText {
+      font-size: $font-size-sm;
+      color: $color-seat-occupied;
+      flex: 1;
+    }
+  }
+
+  .cardActions {
+    display: flex;
+    gap: $spacing-md;
+    margin-top: $spacing-lg;
+
+    .actionBtn {
+      flex: 1;
+      padding: $spacing-md;
+      border-radius: $radius-button;
+      text-align: center;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+
+      &.primary {
+        background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+        color: $color-text-light;
+      }
+
+      &.secondary {
+        background-color: $color-bg-light;
+        color: $color-text-secondary;
+      }
+
+      &.warning {
+        background-color: rgba(245, 63, 63, 0.1);
+        color: $color-seat-occupied;
+      }
+    }
+  }
+}
+
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: $color-bg-card;
   padding: $spacing-lg $page-padding;
+  padding-bottom: calc($spacing-lg + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+
+  .priceInfo {
+    .priceLabel {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+    }
+
+    .priceValue {
+      font-size: $font-size-xxl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+
+      .priceUnit {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-regular;
+      }
+    }
+  }
+
+  .bookBtn {
+    padding: $spacing-md $spacing-xxl;
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    color: $color-text-light;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    border-radius: $radius-button;
+    box-shadow: 0 8rpx 24rpx rgba(45, 90, 39, 0.3);
+
+    &.disabled {
+      opacity: 0.5;
+    }
+  }
+}
+
+.unlockModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+
+  .modalContent {
+    width: 80%;
+    background-color: $color-bg-card;
+    border-radius: $radius-xl;
+    padding: $spacing-xxl;
+    text-align: center;
+
+    .successIcon {
+      width: 160rpx;
+      height: 160rpx;
+      border-radius: 50%;
+      background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80rpx;
+      margin: 0 auto $spacing-lg;
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    .modalTitle {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-text-primary;
+      margin-bottom: $spacing-sm;
+    }
+
+    .modalDesc {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      margin-bottom: $spacing-xl;
+      line-height: 1.6;
+    }
+
+    .lockerNumber {
+      font-size: $font-size-xxl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+      margin-bottom: $spacing-xl;
+    }
+
+    .okBtn {
+      width: 100%;
+      padding: $spacing-lg;
+      background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+      color: $color-text-light;
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      border-radius: $radius-button;
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
 }
