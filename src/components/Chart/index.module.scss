@@ -1,0 +1,138 @@
+@use '@/styles/variables.scss' as *;
+
+.chartContainer {
+  width: 100%;
+  position: relative;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: calc(100% - 40rpx);
+  padding: 0 $spacing-sm;
+}
+
+.barWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+}
+
+.barValue {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-xs;
+}
+
+.barTrack {
+  flex: 1;
+  width: 32rpx;
+  background-color: $color-bg-hover;
+  border-radius: $radius-xs;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.barFill {
+  width: 100%;
+  border-radius: $radius-xs;
+  transition: height $transition-base ease;
+}
+
+.barLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: $spacing-xs;
+}
+
+.lineChart {
+  padding-bottom: 40rpx;
+}
+
+.svg {
+  width: 100%;
+  height: calc(100% - 40rpx);
+}
+
+.xAxis {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 $spacing-sm;
+  margin-top: $spacing-xs;
+}
+
+.xLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  text-align: center;
+}
+
+.donutContainer {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+}
+
+.donutWrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.centerText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.centerValue {
+  display: block;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+}
+
+.centerLabel {
+  display: block;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.legend {
+  flex: 1;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.legendDot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legendName {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.legendValue {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}

@@ -1,0 +1,410 @@
+.container {
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  padding: $spacing-xl $page-padding $spacing-xxl;
+  border-radius: 0 0 48rpx 48rpx;
+
+  .headerTitle {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-light;
+    margin-bottom: $spacing-xs;
+  }
+
+  .headerSubtitle {
+    font-size: $font-size-sm;
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.statsGrid {
+  padding: 0 $page-padding;
+  margin-top: -40rpx;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+
+  .statCard {
+    background-color: $color-bg-card;
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    box-shadow: $shadow-md;
+
+    .statIcon {
+      width: 64rpx;
+      height: 64rpx;
+      border-radius: $radius-md;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: $font-size-xl;
+      margin-bottom: $spacing-sm;
+
+      &.revenue { background: rgba(82, 196, 26, 0.1); }
+      &.bookings { background: rgba(24, 144, 255, 0.1); }
+      &.usage { background: rgba(250, 173, 20, 0.1); }
+      &.members { background: rgba(245, 63, 63, 0.1); }
+    }
+
+    .statValue {
+      font-size: $font-size-xxl;
+      font-weight: $font-weight-bold;
+      color: $color-text-primary;
+      display: block;
+    }
+
+    .statLabel {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+      margin-top: $spacing-xs;
+      display: block;
+    }
+
+    .statTrend {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+      margin-top: $spacing-sm;
+
+      .trendIcon {
+        font-size: $font-size-sm;
+      }
+
+      .trendText {
+        font-size: $font-size-xs;
+        color: $color-primary-light;
+
+        &.down {
+          color: $color-seat-occupied;
+        }
+      }
+    }
+  }
+}
+
+.section {
+  padding: 0 $page-padding;
+  margin-top: $spacing-xl;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+
+  .sectionTitle {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  .filterTabs {
+    display: flex;
+    gap: $spacing-xs;
+  }
+}
+
+.filterTab {
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  background-color: $color-bg-light;
+
+  &.active {
+    background-color: $color-primary;
+    color: $color-text-light;
+  }
+}
+
+.zoneList {
+  @extend .card;
+  padding: 0;
+
+  .zoneItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-lg;
+    border-bottom: 1rpx solid $color-border-light;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .zoneInfo {
+      flex: 1;
+
+      .zoneName {
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+        margin-bottom: $spacing-xs;
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+
+        .zoneFloor {
+          font-size: $font-size-xs;
+          color: $color-text-tertiary;
+          font-weight: $font-weight-regular;
+        }
+      }
+
+      .zoneSeats {
+        font-size: $font-size-sm;
+        color: $color-text-tertiary;
+      }
+    }
+
+    .zoneUsage {
+      text-align: right;
+
+      .usageValue {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $color-primary;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: $spacing-xs;
+
+        .trendIcon {
+          font-size: $font-size-sm;
+
+          &.up { color: $color-seat-occupied; }
+          &.down { color: $color-primary-light; }
+          &.stable { color: $color-text-tertiary; }
+        }
+      }
+
+      .usageBar {
+        width: 160rpx;
+        height: 8rpx;
+        background-color: $color-bg-light;
+        border-radius: 4rpx;
+        margin-top: $spacing-sm;
+        overflow: hidden;
+
+        .usageFill {
+          height: 100%;
+          border-radius: 4rpx;
+          background-color: $color-primary;
+        }
+      }
+    }
+  }
+}
+
+.heatMapSection {
+  @extend .card;
+
+  .dayTabs {
+    display: flex;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-lg;
+    flex-wrap: wrap;
+
+    .dayTab {
+      padding: 8rpx 24rpx;
+      border-radius: 24rpx;
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      background-color: $color-bg-light;
+
+      &.active {
+        background-color: $color-primary;
+        color: $color-text-light;
+      }
+    }
+  }
+
+  .heatMapTitle {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-md;
+  }
+}
+
+.revenueSection {
+  @extend .card;
+
+  .chartTitle {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-md;
+  }
+
+  .revenueBreakdown {
+    display: flex;
+    justify-content: space-around;
+    margin-top: $spacing-lg;
+    padding-top: $spacing-lg;
+    border-top: 1rpx solid $color-border-light;
+
+    .breakdownItem {
+      text-align: center;
+
+      .breakdownDot {
+        width: 16rpx;
+        height: 16rpx;
+        border-radius: 50%;
+        margin: 0 auto $spacing-xs;
+
+        &.seat { background-color: $color-primary; }
+        &.locker { background-color: $color-info; }
+        &.membership { background-color: $color-vip-gold; }
+      }
+
+      .breakdownValue {
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+        display: block;
+      }
+
+      .breakdownLabel {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+        margin-top: $spacing-xs;
+        display: block;
+      }
+    }
+  }
+}
+
+.pricingSection {
+  .pricingList {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+
+    .pricingCard {
+      @extend .card;
+
+      .cardHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: $spacing-md;
+
+        .pricingTitle {
+          font-size: $font-size-base;
+          font-weight: $font-weight-semibold;
+          color: $color-text-primary;
+          flex: 1;
+        }
+
+        .pricingType {
+          padding: 6rpx 16rpx;
+          border-radius: 16rpx;
+          font-size: $font-size-xs;
+
+          &.peak {
+            background: rgba(245, 63, 63, 0.1);
+            color: $color-seat-occupied;
+          }
+
+          &.off_peak {
+            background: rgba(82, 196, 26, 0.1);
+            color: $color-primary-light;
+          }
+
+          &.promotion {
+            background: rgba(250, 173, 20, 0.1);
+            color: $color-vip-gold;
+          }
+        }
+      }
+
+      .pricingDesc {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        margin-bottom: $spacing-md;
+        line-height: 1.6;
+      }
+
+      .pricingInfo {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: $spacing-md;
+        background-color: $color-bg-light;
+        border-radius: $radius-md;
+        margin-bottom: $spacing-md;
+
+        .infoItem {
+          text-align: center;
+
+          .infoLabel {
+            font-size: $font-size-xs;
+            color: $color-text-tertiary;
+            display: block;
+            margin-bottom: $spacing-xs;
+          }
+
+          .infoValue {
+            font-size: $font-size-base;
+            font-weight: $font-weight-semibold;
+            color: $color-text-primary;
+
+            &.original {
+              text-decoration: line-through;
+              color: $color-text-tertiary;
+            }
+
+            &.suggested {
+              color: $color-primary;
+            }
+          }
+        }
+
+        .priceArrow {
+          font-size: $font-size-xl;
+          color: $color-primary;
+        }
+      }
+
+      .pricingImpact {
+        font-size: $font-size-sm;
+        color: $color-primary;
+        margin-bottom: $spacing-md;
+
+        .impactIcon {
+          margin-right: $spacing-xs;
+        }
+      }
+
+      .pricingActions {
+        display: flex;
+        gap: $spacing-md;
+
+        .actionBtn {
+          flex: 1;
+          padding: $spacing-md;
+          border-radius: $radius-md;
+          text-align: center;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-medium;
+
+          &.apply {
+            background-color: $color-primary;
+            color: $color-text-light;
+          }
+
+          &.ignore {
+            background-color: $color-bg-light;
+            color: $color-text-secondary;
+          }
+        }
+      }
+    }
+  }
+}

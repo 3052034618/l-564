@@ -1,0 +1,430 @@
+.container {
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  padding: $spacing-xl $page-padding $spacing-xxl;
+  border-radius: 0 0 48rpx 48rpx;
+
+  .userInfo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+
+    .avatar {
+      width: 140rpx;
+      height: 140rpx;
+      border-radius: 50%;
+      border: 6rpx solid rgba(255, 255, 255, 0.3);
+      background-color: $color-bg-card;
+    }
+
+    .info {
+      flex: 1;
+
+      .nickname {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $color-text-light;
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+      }
+
+      .membership {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        margin-top: $spacing-xs;
+
+        .membershipName {
+          font-size: $font-size-sm;
+          padding: 4rpx 16rpx;
+          border-radius: 24rpx;
+          background: rgba(255, 255, 255, 0.2);
+          color: $color-text-light;
+        }
+
+        .membershipIcon {
+          font-size: $font-size-lg;
+        }
+      }
+
+      .phone {
+        font-size: $font-size-sm;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: $spacing-xs;
+      }
+    }
+
+    .settingsBtn {
+      width: 64rpx;
+      height: 64rpx;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $color-text-light;
+      font-size: $font-size-xl;
+    }
+  }
+
+  .stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: $spacing-xl;
+    padding-top: $spacing-xl;
+    border-top: 1rpx solid rgba(255, 255, 255, 0.2);
+
+    .statItem {
+      text-align: center;
+
+      .statValue {
+        font-size: $font-size-xxl;
+        font-weight: $font-weight-bold;
+        color: $color-text-light;
+        display: block;
+      }
+
+      .statLabel {
+        font-size: $font-size-sm;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: $spacing-xs;
+        display: block;
+      }
+    }
+  }
+}
+
+.section {
+  padding: 0 $page-padding;
+  margin-top: $spacing-xl;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+
+  .sectionTitle {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  .viewAll {
+    font-size: $font-size-sm;
+    color: $color-primary;
+  }
+}
+
+.studyOverview {
+  @extend .card;
+
+  .overviewGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-lg;
+    margin-bottom: $spacing-xl;
+
+    .overviewItem {
+      text-align: center;
+
+      .overviewValue {
+        font-size: $font-size-xxl;
+        font-weight: $font-weight-bold;
+        color: $color-primary;
+        display: block;
+      }
+
+      .overviewLabel {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        margin-top: $spacing-xs;
+        display: block;
+      }
+
+      &.focus .overviewValue {
+        color: $color-warning;
+      }
+    }
+  }
+
+  .chartTitle {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-md;
+  }
+}
+
+.membershipCard {
+  @extend .card;
+  background: linear-gradient(135deg, #FFF7E6 0%, #FFE7BA 100%);
+  border: 2rpx solid $color-vip-gold;
+
+  .cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-lg;
+
+    .levelInfo {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+
+      .levelBadge {
+        font-size: $font-size-base;
+        font-weight: $font-weight-bold;
+        color: $color-vip-gold;
+        padding: 8rpx 20rpx;
+        background: rgba(250, 173, 20, 0.15);
+        border-radius: 24rpx;
+      }
+
+      .levelIcon {
+        font-size: $font-size-xl;
+      }
+    }
+
+    .joinDate {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+  }
+
+  .progressInfo {
+    margin-bottom: $spacing-md;
+
+    .progressText {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: $spacing-sm;
+
+      .current {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+      }
+
+      .target {
+        font-size: $font-size-sm;
+        color: $color-text-tertiary;
+      }
+    }
+  }
+
+  .benefitsTitle {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin: $spacing-lg 0 $spacing-md;
+  }
+
+  .benefitsList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+
+    .benefitItem {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+      padding: 8rpx 16rpx;
+      background: rgba(250, 173, 20, 0.1);
+      border-radius: 16rpx;
+
+      .benefitIcon {
+        font-size: $font-size-base;
+      }
+
+      .benefitText {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+      }
+    }
+  }
+}
+
+.quickActions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-md;
+
+  .actionItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-lg $spacing-sm;
+    background-color: $color-bg-card;
+    border-radius: $radius-lg;
+
+    .actionIcon {
+      width: 80rpx;
+      height: 80rpx;
+      border-radius: $radius-md;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: $font-size-xxl;
+
+      &.report { background: rgba(45, 90, 39, 0.1); color: $color-primary; }
+      &.locker { background: rgba(24, 144, 255, 0.1); color: $color-info; }
+      &.vip { background: rgba(250, 173, 20, 0.1); color: $color-vip-gold; }
+      &.settings { background: rgba(134, 144, 156, 0.1); color: $color-text-tertiary; }
+    }
+
+    .actionText {
+      font-size: $font-size-sm;
+      color: $color-text-primary;
+    }
+  }
+}
+
+.lockerSection {
+  @extend .card;
+
+  .lockerHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-lg;
+
+    .lockerTitle {
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+
+      .lockerIcon {
+        font-size: $font-size-xl;
+      }
+    }
+
+    .bookBtn {
+      font-size: $font-size-sm;
+      color: $color-primary;
+      padding: 8rpx 20rpx;
+      background: rgba(45, 90, 39, 0.1);
+      border-radius: 24rpx;
+    }
+  }
+
+  .lockerList {
+    .lockerItem {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: $spacing-md 0;
+      border-bottom: 1rpx solid $color-border-light;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .lockerInfo {
+        .lockerNumber {
+          font-size: $font-size-base;
+          font-weight: $font-weight-semibold;
+          color: $color-text-primary;
+          margin-bottom: $spacing-xs;
+        }
+
+        .lockerTime {
+          font-size: $font-size-sm;
+          color: $color-text-tertiary;
+        }
+      }
+
+      .unlockBtn {
+        padding: 12rpx 28rpx;
+        background: $color-primary;
+        color: $color-text-light;
+        font-size: $font-size-sm;
+        border-radius: 28rpx;
+      }
+    }
+  }
+
+  .emptyLocker {
+    text-align: center;
+    padding: $spacing-xl 0;
+
+    .emptyIcon {
+      font-size: 80rpx;
+      margin-bottom: $spacing-md;
+    }
+
+    .emptyText {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+  }
+}
+
+.menuList {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+
+  .menuItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-lg;
+    border-bottom: 1rpx solid $color-border-light;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .menuLeft {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+
+      .menuIcon {
+        width: 64rpx;
+        height: 64rpx;
+        border-radius: $radius-md;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: $font-size-xl;
+
+        &.history { background: rgba(82, 196, 26, 0.1); color: $color-primary-light; }
+        &.payment { background: rgba(245, 63, 63, 0.1); color: $color-seat-occupied; }
+        &.help { background: rgba(24, 144, 255, 0.1); color: $color-info; }
+        &.about { background: rgba(134, 144, 156, 0.1); color: $color-text-tertiary; }
+      }
+
+      .menuText {
+        font-size: $font-size-base;
+        color: $color-text-primary;
+      }
+    }
+
+    .menuRight {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+
+      .menuValue {
+        font-size: $font-size-sm;
+        color: $color-text-tertiary;
+      }
+
+      .menuArrow {
+        font-size: $font-size-lg;
+        color: $color-text-tertiary;
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+@use '@/styles/variables.scss' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-sm;
+  padding: 4rpx 12rpx;
+  
+  &.small {
+    padding: 2rpx 8rpx;
+  }
+  
+  .text {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    line-height: 1.2;
+  }
+  
+  &.small .text {
+    font-size: $font-size-xs;
+  }
+}
+
+.available {
+  background-color: rgba($color-seat-available, 0.1);
+  .text { color: $color-seat-available; }
+}
+
+.occupied {
+  background-color: rgba($color-seat-occupied, 0.1);
+  .text { color: $color-seat-occupied; }
+}
+
+.booked {
+  background-color: rgba($color-seat-booked, 0.1);
+  .text { color: $color-seat-booked; }
+}
+
+.maintenance {
+  background-color: rgba($color-seat-maintenance, 0.1);
+  .text { color: $color-seat-maintenance; }
+}
+
+.confirmed {
+  background-color: rgba($color-info, 0.1);
+  .text { color: $color-info; }
+}
+
+.paid {
+  background-color: rgba($color-primary, 0.1);
+  .text { color: $color-primary; }
+}
+
+.checked_in {
+  background-color: rgba($color-success, 0.15);
+  .text { color: $color-success; }
+}
+
+.completed {
+  background-color: rgba($color-text-tertiary, 0.15);
+  .text { color: $color-text-tertiary; }
+}
+
+.cancelled {
+  background-color: rgba($color-text-disabled, 0.3);
+  .text { color: $color-text-tertiary; }
+}
+
+.expired {
+  background-color: rgba($color-error, 0.1);
+  .text { color: $color-error; }
+}
+
+.active {
+  background-color: rgba($color-success, 0.15);
+  .text { color: $color-success; }
+}
+
+.overdue {
+  background-color: rgba($color-warning, 0.1);
+  .text { color: $color-warning; }
+}
